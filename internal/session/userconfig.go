@@ -713,6 +713,14 @@ type UISettings struct {
 	// true, false. Default false: `/` searches local sessions only.
 	SearchRemoteSessions bool `toml:"search_remote_sessions,omitempty"`
 
+	// FlatRemotes lists every remote session in the TUI under one "remotes"
+	// header, at the root level and sorted by name, instead of one
+	// "remotes/<name>" header per remote with that remote's groups below it.
+	// A child session still nests under its parent on the same remote. Each
+	// row keeps its remote, so every row action is unchanged. Default false
+	// keeps the per-remote tree exactly as before.
+	FlatRemotes bool `toml:"flat_remotes,omitempty"`
+
 	// RemotePreview configures which fields the remote preview panel
 	// (right side, `remotes/<name>` host row selected) shows, and in what
 	// order. See RemotePreviewSettings.
@@ -1114,6 +1122,12 @@ func (u UISettings) GetActiveIncludesIdle() bool {
 // remote sessions. Default false.
 func (u UISettings) GetSearchRemoteSessions() bool {
 	return u.SearchRemoteSessions
+}
+
+// GetFlatRemotes reports whether the TUI lists all remote sessions under one
+// flat "remotes" header. Default false.
+func (u UISettings) GetFlatRemotes() bool {
+	return u.FlatRemotes
 }
 
 // GetRemoteLatencyRefreshSecs returns the remote latency refresh interval
